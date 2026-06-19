@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Xamshiralik Xizmati</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; margin: 0; }
+    header { background: #2c7be5; color: white; padding: 20px; text-align: center; }
+    .container { max-width: 700px; margin: 30px auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h2 { color: #2c7be5; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+    label { font-weight: bold; display: block; margin-bottom: 5px; }
+    input, button { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    button { background: #2c7be5; color: white; border: none; cursor: pointer; transition: background 0.3s; }
+    button:hover { background: #1a5bb8; }
+    #status { text-align: center; font-weight: bold; }
+    .band { color: red; }
+    .available { color: green; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Xamshiralik Xizmati</h1>
+    <p>Sizning sog‘lig‘ingiz biz uchun muhim!</p>
+  </header>
+
+  <div class="container">
+    <h2>Ro‘yxatdan o‘tish</h2>
+    <form id="bookingForm">
+      <label>Ism Familiya:</label>
+      <input type="text" id="name" required>
+
+      <label>Telefon raqami:</label>
+      <input type="text" id="phone" required>
+
+      <label>Kelish vaqtingiz:</label>
+      <input type="time" id="timeSlot" required>
+
+      <button type="submit">Ro‘yxatdan o‘tish</button>
+    </form>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    // 🔗 Bu yerga olingan Web App URL’ni qo‘ying
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzgYAUgwmg_6cK5hpjA0IZD07gDkLGTFYWUDJwW5pW5JsyWcmte_HgbWl-yq1cUQAh6/exec
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        time: document.getElementById("timeSlot").value
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(res => res.text())
+      .then(text => {
+        if (text === "FULL") {
+          document.getElementById("status").innerHTML = "❌ Bu vaqtda 4 ta o‘rin band qilingan.";
+          document.getElementById("status").className = "band";
+        } else if (text === "SUCCESS") {
+          document.getElementById("status").innerHTML = "✅ Siz muvaffaqiyatli ro‘yxatdan o‘tdingiz!";
+          document.getElementById("status").className = "available";
+        } else {
+          document.getElementById("status").innerHTML = "❌ Xatolik yuz berdi.";
+        }
+      })
+      .catch(err => {
+        document.getElementById("status").innerHTML = "❌ Xatolik: " + err;
+      });
+    });
+  </script>
+</body>
+</html>
